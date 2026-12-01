@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Calculator from "@/components/Calculator";
+import { GuessGame, SortGame, MythCards, RecycleClicker, PledgeCard } from "@/components/Interactive";
 import { SCENES } from "@/components/StoryArt";
 import { PLEDGE_URL, TEAM, PROJECT_TAG } from "@/lib/site";
 import { getAllPosts, formatDate } from "@/lib/posts";
@@ -145,6 +146,7 @@ export default function Home() {
             ))}
           </ol>
         </div>
+        <div className="wrap" data-reveal><GuessGame /></div>
       </section>
 
       {/* ───────── DATA ───────── */}
@@ -250,6 +252,7 @@ export default function Home() {
               </ol>
             </div>
           </div>
+          <div data-reveal><RecycleClicker /></div>
         </div>
       </section>
 
@@ -294,6 +297,17 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ───────── MYTHS ───────── */}
+      <section className="myth-section">
+        <div className="wrap">
+          <header className="section-head" data-reveal>
+            <p className="eyebrow">Myth vs fact</p>
+            <h2>Things we hear a lot. Tap to bust them.</h2>
+          </header>
+          <div data-reveal><MythCards /></div>
+        </div>
+      </section>
+
       {/* ───────── SOLUTION ───────── */}
       <section id="solution" className="solution dark">
         <div className="wrap">
@@ -323,6 +337,7 @@ export default function Home() {
               <li><b>Keep it out of food waste</b> One dirty load can ruin a batch.</li>
             </ul>
           </div>
+          <div data-reveal><SortGame /></div>
         </div>
       </section>
 
@@ -344,6 +359,15 @@ export default function Home() {
             </div>
             <PledgeButton big />
             {!PLEDGE_URL && <p className="soon">Pledge form link coming soon.</p>}
+          </div>
+
+          <div className="pc-wrap" data-reveal>
+            <header className="section-head">
+              <p className="eyebrow">Make it yours</p>
+              <h2>Design your pledge card.</h2>
+              <p>Pick your habits, vote for the first box location, and share your card. Then submit the form so your pledge is counted.</p>
+            </header>
+            <PledgeCard pledgeUrl={PLEDGE_URL} />
           </div>
 
           <ol className="timeline">
